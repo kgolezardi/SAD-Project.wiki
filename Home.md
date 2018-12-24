@@ -10,9 +10,12 @@ $ source /usr/local/bin/virtualenvwrapper.sh
 $ mkvirtualenv bidilo -p python3
 ```
 
-pip install django
+We should add Django to requirements, but for now:
+```
+$ pip install django
+```
 
-django-admin startproject mysite
-
-python manage.py runserver
-
+```
+$ django-admin startproject mysite
+$ python manage.py runserver
+```

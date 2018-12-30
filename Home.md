@@ -30,3 +30,8 @@ One way is to [git reset](https://stackoverflow.com/questions/9529078/how-do-i-u
 
 ### Login basics
 https://wsvincent.com/django-user-authentication-tutorial-login-and-logout/
+
+### What is csrf_token which prevents a XSS Attack?
+
+### Why to use reverse_lazy instead of reverse?
+form

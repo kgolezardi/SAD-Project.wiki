@@ -27,3 +27,6 @@ One way is to [git reset](https://stackoverflow.com/questions/9529078/how-do-i-u
 * Edit .gitignore
 * git rm -r --cached . to remove files from git
 * git add . to add files that are not ignored by new policy
+
+### Login basics
+https://wsvincent.com/django-user-authentication-tutorial-login-and-logout/

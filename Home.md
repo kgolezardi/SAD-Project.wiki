@@ -18,4 +18,12 @@ $ pip install django
 ```
 $ django-admin startproject mysite
 $ python manage.py runserver
+$ python manage.py startapp core
 ```
+### How to forget changes?
+One way is to [git reset](https://stackoverflow.com/questions/9529078/how-do-i-use-git-reset-hard-head-to-revert-to-a-previous-commit).
+
+### How to ignore files that have been committed?
+* Edit .gitignore
+* git rm -r --cached . to remove files from git
+* git add . to add files that are not ignored by new policy

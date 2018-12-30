@@ -34,4 +34,11 @@ https://wsvincent.com/django-user-authentication-tutorial-login-and-logout/
 ### What is csrf_token which prevents a XSS Attack?
 
 ### Why to use reverse_lazy instead of reverse?
+It is useful for when you need to use a URL reversal before your project’s URLConf is loaded. Some common cases where this function is necessary are:
+
+    * providing a reversed URL as the url attribute of a generic class-based view.
+    * providing a reversed URL to a decorator (such as the login_url argument for the django.contrib.auth.decorators.permission_required() decorator).
+    * providing a reversed URL as a default value for a parameter in a function’s signature.
+
+
 form

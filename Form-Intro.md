@@ -1,0 +1,8 @@
+* [HTML Forms](https://developer.mozilla.org/en-US/docs/Learn/HTML/Forms)
+* [Working with forms in django](https://docs.djangoproject.com/en/2.1/topics/forms/)
+* [Working with forms in Django by MDN](https://developer.mozilla.org/en-US/docs/Learn/Server-side/Django/Forms)
+* [CSRF protection in Django](https://docs.djangoproject.com/en/2.1/ref/csrf/)
+* [Form fields](https://docs.djangoproject.com/en/2.1/ref/forms/fields/#integerfield)
+* [Form and field validation](https://docs.djangoproject.com/en/2.1/ref/forms/validation/)
+* [The Forms API](https://docs.djangoproject.com/en/2.1/ref/forms/api/#django.forms.Form.add_error)
+* [Using the Django authentication system](https://docs.djangoproject.com/en/2.1/topics/auth/default/)

@@ -21,3 +21,11 @@ CELERY_BROKER_URL = 'amqp://localhost'
 ```
 
 In this project we are not going to need a results backend, so no need to set its URL in settings file.
+
+Every time you change `tasks.py`, you should restart the workers to update according to the new code.
+
+Creating a task for the future is done by:
+```
+task.apply_async(eta=datetime_for_the_future)
+task.apply_async(countdown=cd_in_seconds)
+```

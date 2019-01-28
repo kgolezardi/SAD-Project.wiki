@@ -24,7 +24,7 @@ Note that your public SSH key can be found in `~/.ssh/id_rsa.pub` on your local 
 Put the following in your own `~/.ssh/config` file:
 ```
 Host heart
-    Hostname <server1-ip>
+    Hostname <server-ip>
     User <your-username>
 ```
 

@@ -1,12 +1,12 @@
 We assume that the server user is set up based on the previous wiki page.
 
-## Step One: Update Packages
+## Update Packages
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade
 ```
 
-## Step Two: Install and Create Virtualenv
+## Install and Create Virtualenv
 ```
 $ sudo apt-get install python-virtualenv
 $ export LC_ALL="en_US.UTF-8"
@@ -15,19 +15,19 @@ $ sudo dpkg-reconfigure locales
 $ virtualenv ~/bidiloenv -p python3
 ```
 
-## Step Four: Install NGINX
+## Install RabbitMQ
 ```
-$ sudo apt-get install nginx
+$ sudo apt-get install rabbitmq-server
 ```
 
-## Step Five: Install and Configure PostgreSQL
+## Install and Configure PostgreSQL
 ```
 $ sudo apt-get install libpq-dev python3-dev
 $ sudo apt-get install postgresql postgresql-contrib
 
 $ sudo -u postgres psql
 postgres=# CREATE DATABASE bidilo;
-postgres=# CREATE USER bidilouser WITH PASSWORD 'bidilopass';
+postgres=# CREATE USER bidilouser WITH PASSWORD 'PASSWD';
 postgres=# ALTER ROLE bidilouser SET client_encoding TO 'utf8';
 postgres=# ALTER ROLE bidilouser SET default_transaction_isolation TO 'read committed';
 postgres=# ALTER ROLE bidilouser SET timezone TO 'Asia/Tehran';
@@ -65,7 +65,7 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql_psycopg2',
         'NAME': 'bidilo',
         'USER': 'bidilouser',
-        'PASSWORD': 'password',
+        'PASSWORD': 'PASSWD',
         'HOST': 'localhost',
         'PORT': '',
     }
@@ -86,3 +86,78 @@ $ # We can now test the server with django runserver or gunicorn
 ```
 
 ## Creating systemd Socket and Service Files for Gunicorn
+`$ sudo vim /etc/systemd/system/gunicorn.socket`:
+```
+[Unit]
+Description=gunicorn socket
+
+[Socket]
+ListenStream=/run/gunicorn.sock
+
+[Install]
+WantedBy=sockets.target
+```
+
+`sudo vim /etc/systemd/system/gunicorn.service`:
+```
+[Unit]
+Description=gunicorn daemon
+Requires=gunicorn.socket
+After=network.target
+
+[Service]
+User=bidilo
+Group=www-data
+WorkingDirectory=/home/bidilo/SAD-Project/bidilo
+ExecStart=/home/bidilo/bidiloenv/bin/gunicorn \
+          --access-logfile - \
+          --workers 3 \
+          --bind unix:/run/gunicorn.sock \
+          bidilo.wsgi:application
+
+[Install]
+WantedBy=multi-user.target
+```
+Now we have created the systemd socket and service file for gunicorn. We can now start and enable the Gunicorn socket. This will create the socket file at `/run/gunicorn.sock` now and at boot. When a connection is made to that socket, systemd will automatically start the `gunicorn.service` to handle it:
+```
+$ sudo systemctl start gunicorn.socket
+$ sudo systemctl enable gunicorn.socket
+```
+
+## Install and Configure NGINX
+Installation is typically done by `sudo apt-get install nginx`.
+
+`$ sudo vim /etc/nginx/sites-available/bidilo`:
+```
+server {
+    listen 80;
+    server_name 188.40.166.185;
+
+    location = /favicon.ico { access_log off; log_not_found off; }
+    location /staticfiles/ {
+        root /home/bidilo/SAD-Project/bidilo;
+    }
+
+    location / {
+        include proxy_params;
+        proxy_pass http://unix:/run/gunicorn.sock;
+    }
+}
+```
+
+Now, we can enable the file by linking it to the sites-enabled directory:
+```
+$ sudo ln -s /etc/nginx/sites-available/bidilo /etc/nginx/sites-enabled
+```
+Test your Nginx configuration for syntax errors by typing:
+```
+$ sudo nginx -t
+```
+Restart Nginx by typing `sudo systemctl restart nginx`.
+
+We can now remove out previous firewall rule: `sudo ufw delete allow 8000` and a new one just for NGINX:
+```
+$ sudo ufw allow 'Nginx Full'
+```
+
+The server is now ready to serve!

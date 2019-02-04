@@ -134,7 +134,7 @@ server {
     server_name 188.40.166.185;
 
     location = /favicon.ico { access_log off; log_not_found off; }
-    location /staticfiles/ {
+    location /static/ {
         root /home/bidilo/SAD-Project/bidilo;
     }
 
@@ -161,3 +161,9 @@ $ sudo ufw allow 'Nginx Full'
 ```
 
 The server is now ready to serve!
+
+## Notes
+If some changes were made to the Django code, you should restart Gunicorn socket by:
+```
+$ sudo systemctl restart gunicorn.socket
+```

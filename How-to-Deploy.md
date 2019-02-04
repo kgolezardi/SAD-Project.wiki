@@ -58,7 +58,7 @@ SECRET_KEY = 'i#%ew3j&g9fg*p++n$5=f*=ko)2=2=m-e)(7fl@pjg$c=wb=w%'
 
 DEBUG = False
 
-ALLOWED_HOSTS = ['IP']
+ALLOWED_HOSTS = ['IP', 'localhost']
 
 DATABASES = {
     'default': {
@@ -131,7 +131,7 @@ Installation is typically done by `sudo apt-get install nginx`.
 ```
 server {
     listen 80;
-    server_name 188.40.166.185;
+    server_name IP;
 
     location = /favicon.ico { access_log off; log_not_found off; }
     location /static/ {

@@ -36,19 +36,19 @@ postgres=# \q
 ```
 
 ## Change Django Configurations
-The requirements is now composed of theses files:
+The requirements should now be composed of these files:
 ```
 requirements/
     base.py
     development.py
     production.py
 ```
-The we add `gunicorn` and `psycopg2` to the production file.
+The we add `gunicorn` and `psycopg2-binary` to the production requirements.
 
 We then add the following at the end of `settings.py`:
 ```python
 try:
-    from local_settings import *
+    from .local_settings import *
 except ImportError:
     pass
 ```
@@ -58,7 +58,7 @@ SECRET_KEY = 'i#%ew3j&g9fg*p++n$5=f*=ko)2=2=m-e)(7fl@pjg$c=wb=w%'
 
 DEBUG = False
 
-ALLOWED_HOSTS = ['188.40.166.185']
+ALLOWED_HOSTS = ['IP']
 
 DATABASES = {
     'default': {
@@ -72,7 +72,7 @@ DATABASES = {
 }
 ```
 Now we are ready to clone the project:
-```
+```bash
 $ git clone https://github.com/kgolezardi/SAD-Project.git
 $ source ~/bidiloenv/bin/activate
 $ cd SAD-Project/bidilo

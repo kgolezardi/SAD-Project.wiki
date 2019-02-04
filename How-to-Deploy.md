@@ -167,3 +167,9 @@ If some changes were made to the Django code, you should restart Gunicorn socket
 ```
 $ sudo systemctl restart gunicorn.socket
 ```
+If you make changes to the `/etc/systemd/system/gunicorn.service` file, reload the daemon to reread the service definition and restart the Gunicorn process by typing:
+```
+$ sudo systemctl daemon-reload
+$ sudo systemctl restart gunicorn
+```
+This also gets the job done after changing Django code.

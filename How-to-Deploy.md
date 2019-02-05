@@ -245,3 +245,5 @@ $ sudo systemctl restart gunicorn
 This also gets the job done after changing Django code.
 
 Most of this wiki has came to life with the help of [this DigitalOcean page](https://www.digitalocean.com/community/tutorials/how-to-set-up-django-with-postgres-nginx-and-gunicorn-on-ubuntu-18-04).
+
+Also [this](https://gist.github.com/bradtraversy/cfa565b879ff1458dba08f423cb01d71) is a similar document. 

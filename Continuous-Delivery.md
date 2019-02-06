@@ -61,7 +61,7 @@ $ sudo systemctl enable bidilo-webhook
 ```
 server {
     listen 5001;
-    server_name 188.40.166.185;
+    server_name IP;
 
     location / {
         include proxy_params;

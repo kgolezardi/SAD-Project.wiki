@@ -75,3 +75,6 @@ $ sudo ln -s /etc/nginx/sites-available/bidilo-webhook /etc/nginx/sites-enabled
 $ sudo ufw allow 5001
 $ sudo systemctl restart nginx
 ```
+Don't forget to create the push webhook in GitHub repo settings pages.
+
+This document has been came to life by the help of [this page](https://www.digitalocean.com/community/tutorials/how-to-serve-flask-applications-with-gunicorn-and-nginx-on-ubuntu-18-04).

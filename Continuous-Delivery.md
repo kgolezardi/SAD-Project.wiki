@@ -10,7 +10,7 @@ app = Flask(__name__)
 @app.route("/")
 def deploy():
     os.system("git --git-dir=/home/bidilo/SAD-Project/.git --work-tree=/home/bidilo/SAD-Project pull origin master")
-    os.system("/home/bidilo/bidiloenv/bin/python /home/bidilo/SAD-Project/bidilo/manage.py collectstatic")
+    os.system("rm -rf /home/bidilo/SAD-Project/bidilo/staticfiles")
     os.system("/home/bidilo/bidiloenv/bin/python /home/bidilo/SAD-Project/bidilo/manage.py collectstatic")
     os.system("/home/bidilo/bidiloenv/bin/python /home/bidilo/SAD-Project/bidilo/manage.py migrate")
     os.system("/home/bidilo/bidiloenv/bin/pip install -r /home/bidilo/SAD-Project/bidilo/requirements/production.txt")
@@ -29,6 +29,7 @@ from webhook import app
 if __name__ == "__main__":
     app.run()
 ```
+In order for the `sudo systemctl` command work without asking for password, you should add the line `bidilo ALL=(ALL) NOPASSWD: ALL` at the end of the file showing by the command `sudo visudo`.
 
 ## Configuring Gunicorn
 You can bind Gunicorn manually for testing, but we skip it for now.
